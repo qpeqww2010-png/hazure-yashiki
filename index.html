@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ハズレ屋敷</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ハズレ屋敷">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0e0a20">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#0e0a20;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:fixed;inset:0;display:flex;justify-content:center;align-items:center}
+canvas{display:block;image-rendering:pixelated}
+#c:focus{outline:none}
+#bp{display:none;position:absolute;right:8px;bottom:8px;width:48px;height:48px;border:0;background:#251d42;padding:0}
+#bp i{position:absolute;top:14px;width:6px;height:20px;background:#fff}#bp i:first-child{left:14px}#bp i:last-child{right:14px}
+@media(pointer:coarse){.duel #bp{display:block}}
+@media(pointer:coarse) and (orientation:landscape){#bp{right:4px;bottom:auto;top:50%}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="384" height="216" tabindex="0" role="img" aria-label="ドット絵のびっくり箱ルーレットゲーム「ハズレ屋敷」"></canvas><button id="bp" aria-label="ひとやすみ"><i></i><i></i></button></div>
+<script src="src/base.js"></script>
+<script src="data/art.js"></script>
+<script src="src/gfx.js"></script>
+<script src="src/room.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/duel.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/cards.js"></script>
+<script src="src/pwa.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
