@@ -16,7 +16,7 @@ const scene=(o={})=>{const t=G.t/60,L=AK.light;Object.assign(L,{c:1,l:1,f:0,a:1.
   Object.keys(AK.PART).filter(k=>S.pt[k]).forEach((k,i)=>{const sp=.12+i*.025,L=150+i*22,u=(G.t*sp+i*97)%(L*2),r=u>L,x=70+i*13+(r?L*2-u:u),y=174+i%3*4,s=AK.spr['p_'+k][0],mv=Math.abs(Math.round(Math.sin(G.t*.16+i)*2));AK.blit(s,x,y-(s.y+s.h)-mv,r?0:1);});D([4]);};
 AK.homeScene=scene;
 const RT=[['もようがえ','f'],['きせかえ','dress'],['金の像','zou'],['相棒','part'],['もどる','title']];
-Q.room=I=>{const z=G.rm;z.t++;AK.geo(I);if(z.m==='v'){scene();const n=own();panel(4,4,150,30);out('わが家',12,8,C.w,{f:'f12'});out('お金 '+big(S.bank),148,9,C.y,{al:1});out('家具 '+n+' / '+AK.FURN.length+'　賞金 +'+(n*3+S.zou*5)+'%',12,21,C.g);if(!n)out('まだ からっぽ。もようがえで 家具を 買おう',W/2,66,C.y,{al:.5});
+Q.room=I=>{const z=G.rm;z.t++;AK.geo(I);if(z.m==='v'){scene();const n=own();panel(4,4,150,30);out('わが家',12,8,C.w,{f:'f12'});out('お金 '+big(S.bank),148,9,C.y,{al:1});out('家具 '+n+' / '+AK.FURN.length+'　賞金 +'+Math.round((AK.bonus()-1)*100)+'%',12,21,C.g);if(!n)out('まだ からっぽ。もようがえで 家具を 買おう',W/2,66,C.y,{al:.5});
     const h=RT.map(([s],i)=>btn(s,3+i*76,190,74,23));if(G.fade)return;if(I.back){AK.sfx('cur');go('title');}else if(I.ok&&h.includes(M.i)){const k=RT[h.indexOf(M.i)][1];AK.sfx(k==='title'?'cur':'ok');if(k==='f'){z.m='f';M.i=3;}else go(k);if(k==='part')G.ptb=1;}return;}
   // もようがえ：えらぶと、部屋に下見が出る
   const LS=[AK.FURN,AK.WALL,AK.FLOOR],L=LS[z.p],n=L.length;z.f=mod(z.f,n);const q=L[z.f];scene(z.p===0?{pv:q}:z.p===1?{w:z.f}:{l:z.f});const T=AK.tabs(['家具','かべ紙','ゆか'],z.p),X=AK.endX();AK.bankAt(12,34);panel(3,160,378,53);const a=hot(6,163,30,47,1),b=hot(348,163,30,47,1);for(const[i,x,s]of[[a,6,'al'],[b,348,'ar']]){rect(x,163,30,47,M.i===i?hx('#3a2452'):hx('#251d42'));AK.zdraw(s,0,x+15,186,2);}
